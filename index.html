@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Valentina ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, #25091c, #681b45, #b83269);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 750px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.heart {
+  font-size: 65px;
+  animation: latido 1.2s infinite;
+}
+
+h1 {
+  font-size: 43px;
+  color: #ffb6d5;
+  margin: 15px 0;
+}
+
+.subtitle {
+  font-size: 19px;
+  margin-bottom: 35px;
+  color: #ffe0ed;
+}
+
+.card {
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 22px;
+  padding: 28px;
+  margin: 25px 0;
+  box-shadow: 0 8px 30px #16000d66;
+  backdrop-filter: blur(8px);
+}
+
+h2 {
+  color: #ffb6d5;
+  margin-bottom: 18px;
+}
+
+p {
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+button {
+  background: #ff6fa8;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 30px;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 20px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  background: #ff3f8c;
+}
+
+#sorpresa {
+  display: none;
+  margin-top: 20px;
+  color: #ffd5e6;
+  font-size: 20px;
+  animation: aparecer 1s;
+}
+
+footer {
+  padding: 35px 10px;
+  color: #ffc5dc;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  animation: subir 7s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes latido {
+  50% { transform: scale(1.2); }
+}
+
+@keyframes subir {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="heart">❤️</div>
+
+  <h1>Para Valentina</h1>
+
+  <p class="subtitle">
+    Una pequeña página para alguien muy especial...
+  </p>
+
+  <div class="card">
+    <h2>💌 Quiero decirte algo</h2>
+
+    <p>
+      Valentina, quizás no existan las palabras
+      suficientes para expresar todo el cariño
+      que siento por ti.
+      <br><br>
+      Quiero que sepas que eres una persona
+      muy especial y que cada momento,
+      cada sonrisa y cada conversación
+      tienen un significado bonito para mí.
+      <br><br>
+      No hice esta página por casualidad.
+      La hice porque quería encontrar una
+      manera diferente de demostrarte
+      lo importante que eres.
+      <br><br>
+      Gracias por existir y por ser esa
+      persona que puede hacer especial
+      hasta el día más sencillo.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🌹 Algo que quiero que recuerdes</h2>
+    <p>
+      No necesitas ser perfecta para ser
+      maravillosa.
+      <br><br>
+      Para mí, lo bonito está en tu forma
+      de ser, en tu esencia y en esos
+      pequeños detalles que te hacen única.
+      <br><br>
+      Quiero seguir creando recuerdos
+      bonitos contigo.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>💖 Tengo una sorpresa para ti</h2>
+
+    <p>
+      Hay algo más que quiero que sepas...
+    </p>
+
+    <button onclick="mostrarSorpresa()">
+      Abrir mi corazón ❤️
+    </button>
+
+    <div id="sorpresa">
+      Valentina, eres alguien muy especial
+      para mí. ❤️
+
+      <br><br>
+
+      Si pudiera elegir un lugar bonito
+      para guardar algo, sería un espacio
+      entre mis recuerdos favoritos,
+      donde siempre estés presente.
+      
+      <br><br>
+
+      Con muchísimo cariño. 💗
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Hecho con mucho cariño para Valentina ❤️
+  <br>
+  Una página, un sentimiento y un nombre especial.
+</footer>
+
+<script>
+function mostrarSorpresa() {
+  document.getElementById("sorpresa").style.display = "block";
+}
+
+function crearCorazon() {
+  const heart = document.createElement("div");
+  heart.className = "floating";
+  heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💕";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(crearCorazon, 500);
+</script>
+
+</body>
+</html>
